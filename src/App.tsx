@@ -196,6 +196,22 @@ export default function App() {
   const total = events.reduce((sum, value) => sum + value, 0);
 
   return (
+    <>
+    <div className="narrow">
+      <p className="title">RNA structure and substitutions in SARS-CoV-2</p>
+      <p>
+        The application draws the whole 29,903 nucleotide genome on one ring and a tree of
+        512 lineages, which needs room.
+      </p>
+      <p className="turn">
+        Turn your phone sideways. For the best experience, open it on a laptop.
+      </p>
+      <p className="wider">Open it on a laptop, or widen the window.</p>
+      <p className="muted">
+        Engineering thesis, Weronika Łaszkiewicz, Wrocław University of Science and
+        Technology.
+      </p>
+    </div>
     <div className={view === 'structure' && shelf ? 'app' : 'app wide'}>
       <header>
         <span className="title">RNA structure and substitutions in SARS-CoV-2</span>
@@ -456,5 +472,6 @@ export default function App() {
       )}
 
     </div>
+    </>
   );
 }

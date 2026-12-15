@@ -669,3 +669,80 @@ aside section.verdict .outcome.not { color: #8e8f98; }
 aside section.verdict .estimate { font-size: 14.5px; }
 
 aside section.verdict .metric { margin: 0; font-size: 13px; }
+
+
+/* The drawing needs room: the whole genome on one ring, a tree of 512 lineages, a stack of
+   74 months. Below this width it is replaced by a line saying so. */
+.narrow { display: none; }
+
+@media (max-width: 760px) {
+  .app { display: none; }
+
+  .narrow {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 16px;
+    height: 100%;
+    padding: 0 30px;
+  }
+
+  .narrow p { margin: 0; }
+
+  .narrow .title { font-size: 20px; line-height: 1.35; }
+
+  .narrow .turn { display: none; }
+}
+
+/* a phone held upright has the width it needs lying down, so that is what to ask for;
+   a narrow window on a computer gets the other line */
+@media (max-width: 760px) and (orientation: portrait) and (pointer: coarse) {
+  .narrow .turn { display: block; }
+
+  .narrow .wider { display: none; }
+}
+
+/* Between the two: a phone on its side, or a window that is not full width. Everything is
+   given back the fifth it was scaled up by, so that it fits. */
+@media (max-width: 1000px) {
+  .app { grid-template-columns: 200px 1fr; }
+
+  body { font-size: 13px; }
+
+  .title { font-size: 14px; }
+
+  .byline { display: none; }
+
+  .views button { padding: 3px 9px; font-size: 12px; }
+
+  aside section { padding: 10px 12px; }
+
+  aside h2 { font-size: 12px; }
+
+  .muted, aside section p.muted { font-size: 11px; }
+
+  button { padding: 5px 7px; }
+
+  button small { font-size: 10px; }
+
+  .types button { padding: 4px 0; font-size: 11px; }
+
+  .swatches i { height: 12px; }
+
+  .float.panel { top: 46px; right: 10px; width: 210px; font-size: 11px; }
+
+  .float.note { top: 36px; left: 10px; width: 270px; font-size: 11px; }
+
+  .float.panel.prevalence-panel,
+  .float.panel.fold3d-panel { top: 12px; right: 12px; width: 210px; min-width: 0; }
+
+  .float.note.fold3d-note { bottom: 12px; left: 12px; width: 250px; max-height: 44%; }
+
+  .controls button { padding: 3px 8px; font-size: 11px; }
+
+  footer span { padding: 5px 9px; min-width: 0; flex: 1; }
+
+  .tree-head { padding: 7px 10px; }
+
+  .tree-head input { width: 130px; }
+}
