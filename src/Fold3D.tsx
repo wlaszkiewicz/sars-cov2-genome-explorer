@@ -58,9 +58,11 @@ export function Fold3D() {
   const [pick, setPick] = useState(0);
   const [spin, setSpin] = useState(true);
   const [trouble, setTrouble] = useState<string | null>(null);
+  const [busy, setBusy] = useState(true);
 
   useEffect(() => {
     let dropped = false;
+    setBusy(true);
     const start = async () => {
       if (!holder.current) return;
       try {
@@ -113,7 +115,8 @@ export function Fold3D() {
         setTrouble(String(why?.message ?? why));
       }
     };
-    start();
+    // start never rejects, it catches into trouble, so finally is only the end of the wait
+    start().finally(() => { if (!dropped) setBusy(false); });
     return () => { dropped = true; };
   }, [pick]);
 
@@ -141,7 +144,8 @@ export function Fold3D() {
       <div className="fold3d-stage" ref={frame}>
         <div className="fold3d-canvas" ref={holder} />
       </div>
-      {trouble && <div className="message">{trouble}</div>}
+      {busy && <div className="message fold3d-over">loading {MODELS[pick].id}…</div>}
+      {trouble && <div className="message fold3d-over">{trouble}</div>}
 
       <div className="float panel fold3d-panel">
         <h2>Frameshifting element</h2>
