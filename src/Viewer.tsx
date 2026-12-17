@@ -60,6 +60,8 @@ const MINIMAP = 55;
 
 // where the strand sits on the stage, as a share of its height
 const HORIZON = 0.72;
+/** Structures this far from the view still count toward the allowance. */
+const NEAR = 2000;
 const BACKBONE = '#b0b3bb';
 const BOND = '#a4a7b0';
 
@@ -414,45 +416,38 @@ export function Viewer({
     redraw();
   }
 
+  /** The widest value a profile takes over the stretch on screen, padded either side. */
+  function scan(table: Float32Array, view: View, pad: number): number {
+    const canvas = canvasRef.current;
+    if (!canvas) return 0;
+    const half = canvas.clientWidth / view.scale / 2 + pad;
+    const first = (view.at - half) / length * BUCKETS;
+    const last = (view.at + half) / length * BUCKETS;
+    let most = 0;
+    for (let k = Math.floor(first); k <= Math.ceil(last); k++) {
+      const value = table[((k % BUCKETS) + BUCKETS) % BUCKETS];
+      if (value > most) most = value;
+    }
+    return most;
+  }
+
   /** How far structures reach out over the stretch on screen. */
   function reachHere(view: View): number {
-    const canvas = canvasRef.current;
-    if (!canvas) return 0;
-    const span = canvas.clientWidth / view.scale;
-    const first = (view.at - span / 2) / length * BUCKETS;
-    const last = (view.at + span / 2) / length * BUCKETS;
-    let reach = 0;
-    for (let k = Math.floor(first); k <= Math.ceil(last); k++) {
-      const value = profile[((k % BUCKETS) + BUCKETS) % BUCKETS];
-      if (value > reach) reach = value;
-    }
-    return reach;
+    return scan(profile, view, 0);
   }
 
-  /** How deep anything on screen reaches inside the ring. */
-  function dipHere(view: View): number {
-    const canvas = canvasRef.current;
-    if (!canvas) return 0;
-    const span = canvas.clientWidth / view.scale;
-    const first = (view.at - span / 2) / length * BUCKETS;
-    const last = (view.at + span / 2) / length * BUCKETS;
-    let dip = 0;
-    for (let k = Math.floor(first); k <= Math.ceil(last); k++) {
-      const value = hollow[((k % BUCKETS) + BUCKETS) % BUCKETS];
-      if (value > dip) dip = value;
-    }
-    return dip;
-  }
-
-  /** How far the view may be nudged up and down. */
+  /**
+   * How far the view may be nudged up and down. Padded, so that a structure stays
+   * reachable while the view is near it and not only while it is on screen.
+   */
   function allowance(view: View): { up: number; down: number } {
-    const up = Math.max(0, view.scale * reachHere(view) - stageHeight() * 0.75);
+    const up = Math.max(0, view.scale * scan(profile, view, NEAR) - stageHeight() * 0.75);
     if (interior) {
       return { up, down: view.scale * radius * INTERIOR + stageHeight() * 0.08 };
     }
     return {
       up,
-      down: Math.max(0, view.scale * dipHere(view) - stageHeight() * (1 - HORIZON)),
+      down: Math.max(0, view.scale * scan(hollow, view, NEAR) - stageHeight() * (1 - HORIZON)),
     };
   }
 
