@@ -24,7 +24,7 @@ const HYPOTHESES: {
 }[] = [
   {
     numeral: 'I',
-    finding: 'The difference is carried by two substitution types: C>U, at 2.45 (2.14\u20132.82), and G>U, at 1.49 (1.18\u20131.89). The remaining ten types together give 0.99 (0.85\u20131.17). Among synonymous substitutions the ratio rises to 1.96 (1.73\u20132.21). The association held across every filtering threshold, counting unit and model specification tested, and none of 1,000 circularly shifted controls reached it.',
+    finding: 'The difference is carried by two substitution types: C>U, at 2.45 (2.14\u20132.82), and G>U, at 1.49 (1.18\u20131.89). The remaining ten types together give 0.99 (0.85\u20131.17). Among synonymous substitutions the ratio rises to 1.96 (1.73\u20132.21). The association held across every filtering threshold, counting unit and model specification tested, and across 1,000 random circular shifts of the pairing pattern the null rate ratios stayed between 0.89 and 1.12.',
     claim: 'Substitutions are less frequent at positions that are paired in the reference '
       + 'secondary structure than at unpaired positions.',
     outcome: 'Supported',
@@ -56,7 +56,7 @@ const HYPOTHESES: {
       + 'resulting base change causes minimal disruption to the surrounding RNA secondary '
       + 'structure.',
     outcome: 'Partly supported',
-    estimate: '0.476 (0.462\u20130.488)',
+    estimate: '0.476 (0.463\u20130.489)',
     metric: 'mean normalised rank',
   },
   {
@@ -64,7 +64,7 @@ const HYPOTHESES: {
     finding: 'The two sources point in opposite directions, at 0.87 for Cao et al. and 1.30 for Ziv et al., and they agree on a single contact in the whole genome. The arch enclosing the frameshifting element carried fewer substitutions than the genome as a whole, at 1.37 (1.08\u20131.74), but this did not hold against windows of the same length elsewhere.',
     claim: 'Substitutions are less frequent in the arms of long-range contacts than at '
       + 'other positions, beyond what is explained by local secondary structure alone.',
-    outcome: 'Not supported',
+    outcome: 'Not supported (sources conflict)',
     estimate: '1.03 (0.90\u20131.18)',
     metric: 'outside to inside rate ratio',
   },

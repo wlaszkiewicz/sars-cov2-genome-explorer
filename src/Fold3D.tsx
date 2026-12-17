@@ -149,7 +149,7 @@ export function Fold3D() {
 
       <div className="float panel fold3d-panel">
         <h2>Frameshifting element</h2>
-        <p className="muted mono">13,474 to 13,542, slippery site 13,462 to 13,468</p>
+        <p className="muted mono">nucleotides 13,462 to 13,542</p>
         <nav className="fold3d-buttons mono">
           {MODELS.map((one, i) => (
             <button
